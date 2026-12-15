@@ -1,0 +1,84 @@
+
+import { Link, NavLink } from "react-router-dom";
+
+const options = [
+  { name: "Home", slug: "/home", active: true },
+  { name: "Blogs", slug: "/blogs", active: true },
+  { name: "Dashboard", slug: "/dashboard", active: false },
+  { name: "Login", slug: "/login", active: false },
+  { name: "Register", slug: "/register", active: true },
+];
+
+const categories = [
+  { name: "Tech", slug: "/tech", active: true },
+  { name: "Lifestyle", slug: "/lifestyle", active: true },
+  { name: "Travel", slug: "/travel", active: true },
+  { name: "Marketing", slug: "/marketing", active: true },
+  { name: "News", slug: "/news", active: true },
+];
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 text-foreground">
+      {/* Top Bar: Logo + Main Navigation */}
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+        {/* Logo */}
+        <Link
+          to="/home"
+          className="flex items-center gap-2 text-lg font-bold tracking-tight transition-opacity hover:opacity-80"
+        >
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            {/* Replace with your <img src={logo} alt="logo" /> if using an image file */}
+            <span className="text-sm font-extrabold">B</span>
+          </div>
+          <span>BrandName</span>
+        </Link>
+
+        {/* Main Nav Options (Filtered by active: true) */}
+        <nav className="flex items-center gap-6 text-sm font-medium">
+          {options
+            .filter((item) => item.active)
+            .map((item) => (
+              <NavLink
+                key={item.slug}
+                to={item.slug}
+                end={item.slug === "/"}
+                className={({ isActive }) =>
+                  `capitalize transition-colors hover:text-foreground ${
+                    isActive
+                      ? "font-semibold text-foreground underline underline-offset-4"
+                      : "text-muted-foreground"
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
+        </nav>
+      </div>
+
+      {/* Sub-bar: Categories */}
+      <div className="border-t border-border bg-muted/40">
+        <nav className="container mx-auto flex items-center gap-6 overflow-x-auto px-4 py-2 text-xs font-medium md:px-6">
+          {categories
+            .filter((item) => item.active)
+            .map((item) => (
+              <NavLink
+                key={item.slug}
+                to={item.slug}
+                className={({ isActive }) =>
+                  `whitespace-nowrap capitalize transition-colors hover:text-foreground ${
+                    isActive
+                      ? "font-semibold text-primary"
+                      : "text-muted-foreground"
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
+        </nav>
+      </div>
+    </header>
+  );
+}

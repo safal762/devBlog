@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+out/
+coverage/
+
+# Lockfiles
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+
+# Environment & local temp files
+.env
+.env.*
+*.log
+temp/
+
+# Editor & generated files
+.vscode/
+.idea/
+*.min.js
+*.min.css
