@@ -1,0 +1,26 @@
+import express, { json, urlencoded } from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import { limit } from "./constants.js";
+
+const app = express();
+
+app.use(
+  cors({
+    origin: process.env.CORS_URL,
+    credentials: true, // allows the now browser can send elegible cookies with cors
+  }),
+);
+
+app.use(
+  urlencoded({
+    limit: limit,
+    extended: true, // It uses the qs library, which supports nested objects and arrays. which is generally not done
+  }),
+);
+
+app.use(json({ limit: limit }));
+
+app.use(cookieParser());
+
+export { app };

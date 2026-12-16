@@ -1,5 +1,6 @@
 import mongoose,{Schema, schema} from "mongoose"
-
+import bcrypt from "bcrypt"
+import jwt from "jsonwebtoken"
 const userSchema= new schema({
     username:{
         type:String,
@@ -48,5 +49,42 @@ const userSchema= new schema({
         type:Boolean
     }
 },{timestamps:true})
+
+userSchema.pre("save", async function(){ // when you create a user you create a mongoose document with that value
+    if(!this.isModified("password")) return
+    this.password= await  bcrypt.hash(this.password,10)  // this refers to that document inside the middleware and we are using pre middleware 
+})
+
+userSchema.methods.isPasswordCorrect=async function(password){
+    return await bcrypt.compare(password,this.password)
+}
+
+userSchema.methods.generateRefreshTokens=function(){
+    return jwt.sign(
+        {
+            _id:this._id
+    },
+    process.env.REFRESH_TOKEN_SECRET,
+
+    {
+        expiresIn:process.env.REFRESH_TOKEN_EXPIRY
+    }
+
+
+)
+}
+    userSchema.methods.generateAccessTokens=function(){
+        return jwt.sign(
+            {
+                _id:this._id,
+                fullname:this.fullname,
+                username:this.username
+            },
+            process.env.ACCESS_TOKEN_SECRET,
+            {
+                expiresIn:process.env.ACCESS_TOKEN_EXPIRY
+            }
+        )
+    }
 
 export const User  = mongoose.model("User",userSchema)
