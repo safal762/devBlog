@@ -1,6 +1,6 @@
 import React from 'react'
 import { CardImage } from '../components/cards'
-import {InputField} from "../components/Input"
+import InputField from "../components/Input"
 import {SelectDemo} from "../components/Select"
 import {SwitchDemo} from "../components/Toggle"
 function Home() {

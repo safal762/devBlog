@@ -1,8 +1,129 @@
 import React from 'react'
-
+import { useForm } from 'react-hook-form'
+import InputField from "../components/Input"
+import {ButtonDefault} from "../components/Button"
 function Register() {
+  const {register,handleSubmit,formState:{errors}}=useForm()
+  const sumbit=function(data){
+    console.log(data)
+  }
   return (
-    <div>Register</div>
+   <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground">
+  <form
+    onSubmit={handleSubmit(sumbit)}
+    className="w-full max-w-md space-y-5 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm"
+  >
+    <div className="space-y-1">
+      <h2 className="text-2xl font-semibold tracking-tight">Create an account</h2>
+      <p className="text-sm text-muted-foreground">
+        Enter your details below to register.
+      </p>
+    </div>
+
+    <div className="space-y-1.5">
+      <InputField
+        label="username"
+        className="w-full"
+        {...register("username", {
+          required: "Username is required",
+          pattern: {
+            value: /^[a-z0-9_]{3,20}$/,
+            message:
+              "Username must be 3-20 characters and contain only letters, numbers, or underscores",
+          },
+        })}
+      />
+      {errors && errors.username?.message && (
+        <p className="text-xs font-medium text-destructive">
+          {errors.username.message}
+        </p>
+      )}
+    </div>
+
+    <div className="space-y-1.5">
+      <InputField
+        label="email"
+        type="email"
+        placeholder="Enter the email"
+        className="w-full"
+        {...register("email", {
+          required: "email is required",
+          pattern: {
+            value: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/,
+            message: "Please provide a valid email address",
+          },
+        })}
+      />
+      {errors && errors.email?.message && (
+        <p className="text-xs font-medium text-destructive">
+          {errors.email.message}
+        </p>
+      )}
+    </div>
+
+    <div className="space-y-1.5">
+      <InputField
+        label="fullname"
+        placeholder="Enter fullname"
+        className="w-full"
+        {...register("fullname", {
+          required: "fullname is required",
+        })}
+      />
+      {errors && errors.fullname?.message && (
+        <p className="text-xs font-medium text-destructive">
+          {errors.fullname.message}
+        </p>
+      )}
+    </div>
+
+    <div className="space-y-1.5">
+      <InputField
+        label="avatar"
+        type="file"
+        className="w-full text-sm text-muted-foreground file:mr-4 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-secondary-foreground hover:file:bg-secondary/80"
+        {...register("avatar", {
+          required: "avatar is required",
+        })}
+      />
+      {errors && errors.avatar?.message && (
+        <p className="text-xs font-medium text-destructive">
+          {errors.avatar.message}
+        </p>
+      )}
+    </div>
+
+    <div className="space-y-1.5">
+      <InputField
+        label="password"
+        type="password"
+        placeholder="Enter your password"
+        className="w-full"
+        {...register("password", {
+          required: "password is required",
+          pattern: {
+            value:
+              /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+            message:
+              "Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special character",
+          },
+        })}
+      />
+      {errors && errors.password?.message && (
+        <p className="text-xs font-medium text-destructive">
+          {errors.password.message}
+        </p>
+      )}
+    </div>
+
+    <ButtonDefault
+      type="submit"
+      className="w-full rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+    >
+      Register
+    </ButtonDefault>
+  </form>
+</div>
   )
 }
 
