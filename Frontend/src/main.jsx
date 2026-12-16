@@ -12,11 +12,11 @@ import Register from "./pages/Register.jsx"
 const router=createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<App/>}>
-      <Route path='/home' index element={<Home/>}/>
-      <Route path='/blogs' element={<Blogs/>}/>
-      <Route path='/dashboard' element={<Dashboard/>}/>
-      <Route path='/login' element={<Login/>}/>
-      <Route path='/register' element={<Register/>}/>
+      <Route  index element={<Home/>}/>
+      <Route path='blogs' element={<Blogs/>}/>
+      <Route path='dashboard' element={<Dashboard/>}/>
+      <Route path='login' element={<Login/>}/>
+      <Route path='register' element={<Register/>}/>
     </Route>
   )
 )

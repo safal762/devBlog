@@ -4,22 +4,22 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { forwardRef } from "react"
 
 function InputField(
 {  label,
   type="text",
   placeholder,
   error,
+  id,
   ref,
   ...props}
   
 ) {
   return (
     <Field>
-      <FieldLabel htmlFor="input-field-username">{label}</FieldLabel>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Input
-        id="input-field-username"
+        id={id}
         type={type}
         placeholder={placeholder}
         ref={ref}
@@ -31,4 +31,4 @@ function InputField(
     </Field>
   )
 }
-export default forwardRef(InputField)
+export default InputField

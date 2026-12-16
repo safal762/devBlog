@@ -2,7 +2,7 @@
 import { Link, NavLink } from "react-router-dom";
 
 const options = [
-  { name: "Home", slug: "/home", active: true },
+  { name: "Home", slug: "/", active: true },
   { name: "Blogs", slug: "/blogs", active: true },
   { name: "Dashboard", slug: "/dashboard", active: false },
   { name: "Login", slug: "/login", active: false },
@@ -24,7 +24,7 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link
-          to="/home"
+          to="/"
           className="flex items-center gap-2 text-lg font-bold tracking-tight transition-opacity hover:opacity-80"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">

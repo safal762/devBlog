@@ -22,7 +22,9 @@ function Register() {
 
     <div className="space-y-1.5">
       <InputField
+      id="username"
         label="username"
+        placeholder="Enter the username"
         className="w-full"
         {...register("username", {
           required: "Username is required",
@@ -35,13 +37,14 @@ function Register() {
       />
       {errors && errors.username?.message && (
         <p className="text-xs font-medium text-destructive">
-          {errors.username.message}
+          {errors.username?.message}
         </p>
       )}
     </div>
 
     <div className="space-y-1.5">
       <InputField
+      id="email"
         label="email"
         type="email"
         placeholder="Enter the email"
@@ -56,13 +59,14 @@ function Register() {
       />
       {errors && errors.email?.message && (
         <p className="text-xs font-medium text-destructive">
-          {errors.email.message}
+          {errors.email?.message}
         </p>
       )}
     </div>
 
     <div className="space-y-1.5">
       <InputField
+      id="fullname"
         label="fullname"
         placeholder="Enter fullname"
         className="w-full"
@@ -72,13 +76,14 @@ function Register() {
       />
       {errors && errors.fullname?.message && (
         <p className="text-xs font-medium text-destructive">
-          {errors.fullname.message}
+          {errors.fullname?.message}
         </p>
       )}
     </div>
 
     <div className="space-y-1.5">
       <InputField
+      id="avatar"
         label="avatar"
         type="file"
         className="w-full text-sm text-muted-foreground file:mr-4 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-secondary-foreground hover:file:bg-secondary/80"
@@ -88,13 +93,14 @@ function Register() {
       />
       {errors && errors.avatar?.message && (
         <p className="text-xs font-medium text-destructive">
-          {errors.avatar.message}
+          {errors.avatar?.message}
         </p>
       )}
     </div>
 
     <div className="space-y-1.5">
       <InputField
+      id="password"
         label="password"
         type="password"
         placeholder="Enter your password"
@@ -111,7 +117,7 @@ function Register() {
       />
       {errors && errors.password?.message && (
         <p className="text-xs font-medium text-destructive">
-          {errors.password.message}
+          {errors.password?.message}
         </p>
       )}
     </div>
