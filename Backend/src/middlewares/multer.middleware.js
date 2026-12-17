@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-
+import multer from "multer"
 const _filename = fileURLToPath(import.meta.url);
 const _dirname = path.dirname(_filename);
 
@@ -9,7 +9,7 @@ const storage = multer.diskStorage({
     cb(null, path.resolve(_dirname, "../../public"));
   },
   filename: function (req, file, cb) {
-    if (err) return cb(err);
+    
     let filename = `${Date.now()}-${file.originalname}`;
     cb(null, filename);
   },

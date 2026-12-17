@@ -1,8 +1,8 @@
 
-export class apierror extends Error{
+export class apiError extends Error{
 constructor(
-    message="something went wrong",
     statuscode=500,
+    message="something went wrong",
     errors=[],
     data=null,
     stack

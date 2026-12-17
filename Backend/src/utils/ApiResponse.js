@@ -4,9 +4,9 @@ export class apiResponse{
         statusCode=200,
         data=null,
     ){
-        this.statusCode=statusCode < 400
-        this.data=data
         this.message=message
+        this.statusCode=statusCode 
+        this.data=data
         this.success=true
     }
 }

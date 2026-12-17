@@ -23,4 +23,11 @@ app.use(json({ limit: limit }));
 
 app.use(cookieParser());
 
+// routes
+
+import { userRouter } from "./routes/user.routes.js";
+
+
+app.use("/api/v1/user",userRouter)
+
 export { app };
