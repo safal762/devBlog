@@ -11,11 +11,11 @@ const authSlice=createSlice({
     reducers:{
             login:(state,action)=>{
                 state.userData= action.payload
-                auth=true
+                state.auth=true
             },
             logOut:(state,action)=>{
                 state.userData=null
-                auth=false
+                state.auth=false
             }
     }
 })

@@ -15,6 +15,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
+import Otp from "./pages/Otp";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -23,8 +24,9 @@ const router = createBrowserRouter(
       <Route path="blogs" element={<Blogs />} />
       <Route path="dashboard" element={<Dashboard />} />
       <Route path="login" element={<Login />} />
-      <Route path="register" element={<Register />} />
-    </Route>,
+      <Route path="register" element={<Register />} /> 
+       <Route path = "otp" element={<Otp/>} />
+    </Route>
   ),
 );
 createRoot(document.getElementById("root")).render(

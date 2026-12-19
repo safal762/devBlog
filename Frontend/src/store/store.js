@@ -1,7 +1,8 @@
-import {configurestore} from "react-redux"
+import { configureStore } from "@reduxjs/toolkit";
+import authSlice from "../store/authSlice"
 
-export const store=configurestore({
+export const store=configureStore({
     reducer:{
-
+        auth:authSlice
     }
 })

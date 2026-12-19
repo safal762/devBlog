@@ -2,7 +2,7 @@ import { asyncHandeler } from "../utils/asyncHandeler.js";
 import { apiResponse } from "../utils/ApiResponse.js";
 import { apiError } from "../utils/ApiError.js";
 import { User } from "../models/user.model.js";
-
+import otpGenerator from "otp-generator"
 const generateRefreshAndAccessTokens=async(userId)=>{
         const user= await User.findById(userId)
       const   accessToken= user.generateAccessTokens() 
@@ -30,13 +30,15 @@ const registerUser = asyncHandeler(async (req, res) => {
     throw new apiError(400, "email and fullname both required");
   }
 
-  if (!bio || !password) {
+  if (!password) {
     throw new apiError(400, "bio and password both are required");
   }
 
   if (!avatar) {
     throw new apiError(400, "avatar is required");
   }
+
+  const opt=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false})
 
   const selecteduser = await User.create({
     username,

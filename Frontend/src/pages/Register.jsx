@@ -2,10 +2,39 @@ import React from 'react'
 import { useForm } from 'react-hook-form'
 import InputField from "../components/Input"
 import {ButtonDefault} from "../components/Button"
+import axios from 'axios'
+import { useDispatch } from 'react-redux'
+import { login } from '@/store/authSlice'
+import { Navigate, useNavigate } from 'react-router-dom'
 function Register() {
+  const navigate=useNavigate()
+  const dispatch=useDispatch()
   const {register,handleSubmit,formState:{errors}}=useForm()
-  const sumbit=function(data){
-    console.log(data)
+  const sumbit= async function(data){
+   try {  
+    // while sending the pdf photo video etc FormData is used instead of normal json request
+    const fromdata= new FormData()
+    fromdata.append("username",data.username)
+    fromdata.append("email",data.email)
+    fromdata.append("fullname",data.fullname)
+    fromdata.append("avatar",data.avatar[0])
+    fromdata.append("password",data.password)
+
+
+    const response= await  axios.post("/api/v1/user/register",fromdata)
+    console.log("data posted sucessfully")
+    console.log(response.data)
+
+    //TODO:use dispatch to change the state of the authSlice
+    dispatch(login(response.data.data))
+
+      navigate("/otp")
+
+    return response.data 
+   } catch (error) {
+    console.log("registerUser :: axios :: error ::",error.response?.data || error.message)
+    throw error
+   }
   }
   return (
    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground">

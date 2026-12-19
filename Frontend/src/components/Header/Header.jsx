@@ -1,23 +1,29 @@
 
+import { useSelector } from "react-redux";
 import { Link, NavLink } from "react-router-dom";
 
-const options = [
-  { name: "Home", slug: "/", active: true },
-  { name: "Blogs", slug: "/blogs", active: true },
-  { name: "Dashboard", slug: "/dashboard", active: false },
-  { name: "Login", slug: "/login", active: false },
-  { name: "Register", slug: "/register", active: true },
-];
-
-const categories = [
-  { name: "Tech", slug: "/tech", active: true },
-  { name: "Lifestyle", slug: "/lifestyle", active: true },
-  { name: "Travel", slug: "/travel", active: true },
-  { name: "Marketing", slug: "/marketing", active: true },
-  { name: "News", slug: "/news", active: true },
-];
+// TODO:
+// use useSeletor to get the current state 
+// change the state of register according to auth of authSlice
+// invert the value of dashboard and login opposite of register  
 
 export default function Header() {
+  const authStatus=useSelector((state)=> state.auth.auth)
+  const options = [
+    { name: "Home", slug: "/", active: true },
+    { name: "Blogs", slug: "/blogs", active: true },
+    { name: "Dashboard", slug: "/dashboard", active: authStatus },
+    { name: "Login", slug: "/login", active: !authStatus },
+    { name: "Register", slug: "/register", active: !authStatus },
+  ];
+  
+  const categories = [
+    { name: "Tech", slug: "/tech", active: true },
+    { name: "Lifestyle", slug: "/lifestyle", active: true },
+    { name: "Travel", slug: "/travel", active: true },
+    { name: "Marketing", slug: "/marketing", active: true },
+    { name: "News", slug: "/news", active: true },
+  ];
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 text-foreground">
       {/* Top Bar: Logo + Main Navigation */}

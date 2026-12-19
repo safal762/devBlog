@@ -1,5 +1,5 @@
 import mongoose,{Schema} from "mongoose";
-
+import bcrypt from "bcrypt"
 const otpSchema= new Schema({
     user:{
         type:Schema.Types.ObjectId,
@@ -15,5 +15,13 @@ const otpSchema= new Schema({
         type:Boolean
     }
 },{timestamps:true})
+
+otpSchema.pre("save",  function(){
+    return bcrypt.hash(this.otpHash,10)
+})
+
+otpSchema.methods.isOtpCorrect=async function (otp) {
+    return await bcrypt.compare(otp,this.otpHash)
+}
 
 export const Otp=mongoose.model("Otp",otpSchema)
