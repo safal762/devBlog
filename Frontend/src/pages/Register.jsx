@@ -28,7 +28,11 @@ function Register() {
     //TODO:use dispatch to change the state of the authSlice
     dispatch(login(response.data.data))
 
-      navigate("/otp")
+      navigate("/otp",{
+        state:{
+          email:data.email // can send data to another component using state in usenavigate
+        }
+      })
 
     return response.data 
    } catch (error) {

@@ -3,6 +3,10 @@ import { apiResponse } from "../utils/ApiResponse.js";
 import { apiError } from "../utils/ApiError.js";
 import { User } from "../models/user.model.js";
 import otpGenerator from "otp-generator"
+import { Otp } from "../models/opt.model.js";
+import { Temporary } from "../models/temporyUser.js";
+import { sendEmail } from "../utils/sendEmail.js";
+
 const generateRefreshAndAccessTokens=async(userId)=>{
         const user= await User.findById(userId)
       const   accessToken= user.generateAccessTokens() 
@@ -20,7 +24,7 @@ const generateRefreshAndAccessTokens=async(userId)=>{
 }
 
 const registerUser = asyncHandeler(async (req, res) => {
-  const { username, email, fullname, bio, password } = req.body;
+  const { username, email, fullname, password } = req.body;
   const avatar  = req.file?.filename;
   if (!username) {
     throw new apiError(400, "username is required");
@@ -31,35 +35,54 @@ const registerUser = asyncHandeler(async (req, res) => {
   }
 
   if (!password) {
-    throw new apiError(400, "bio and password both are required");
+    throw new apiError(400, " password both are required");
   }
 
   if (!avatar) {
     throw new apiError(400, "avatar is required");
   }
 
-  const opt=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false})
+  const otp=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false}).toString()
 
-  const selecteduser = await User.create({
-    username,
-    email,
-    fullname,
-    bio,
-    password,
-    avatar,
-    isVerified: false,
-  })
-
-
-  if (!selecteduser) {
-    throw new apiError(404, "user not found");
+  if(!otp){
+    throw new apiError(500,"something went wrong while creating the otp")
   }
 
-  const user=await User.findById(selecteduser._id).select("-password -refreshtoken")
+  const tempUser= await Temporary.create({
+     username,
+    email,
+    fullname,
+    password,
+    avatar,
+  })
+  if(!tempUser){
+    throw new apiError(500,"something went wrong while creating temporary user")
+  }
 
-  return res
-    .status(200)
-    .json(new apiResponse("register user sucessfully",200, user ));
+  const userotp= await  Otp.create({
+    user:tempUser._id,
+    email,
+    otpHash:otp,
+    attemps:0,
+    isUsed:false,
+  })
+
+if(!userotp){
+  throw new apiError(500,"something went wrong while creating otp")
+}
+
+
+const userEmail= await sendEmail(email,otp)
+  
+if(!userEmail){
+  throw new apiError(400,"email not sent")
+}
+
+ return res
+ .status(200)
+ .json(new apiError("email sent sucessfully",200,email))
+
+
 });
 
 const login= asyncHandeler(async(req,res)=>{

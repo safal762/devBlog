@@ -5,6 +5,14 @@ const otpSchema= new Schema({
         type:Schema.Types.ObjectId,
         ref:"User"
     },
+    email:{
+         type:String,
+        required:true,
+        lowercase:true,
+        unique:true,
+        trim:true,
+        match:[/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/, "Please provide a valid email address"]
+    },
     otpHash:{
         type:String
     },
