@@ -24,8 +24,9 @@ const otpSchema= new Schema({
     }
 },{timestamps:true})
 
-otpSchema.pre("save",  function(){
-    return bcrypt.hash(this.otpHash,10)
+otpSchema.pre("save", async function(){
+if (!this.isModified('otpHash')) return
+    this.otpHash= await bcrypt.hash(this.otpHash,10)
 })
 
 otpSchema.methods.isOtpCorrect=async function (otp) {

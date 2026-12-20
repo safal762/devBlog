@@ -19,25 +19,21 @@ const checkOtp=asyncHandeler(async(req,res)=>{
  }
 
  const findUserOtp= await Otp.findOne({email})
-
  if(!findUserOtp){
     throw new apiError(404,"user otp not found")
  }
-    const isOtpCorrect= await Otp.isOtpCorrect(otp)
+    const isOtpCorrect= await findUserOtp.isOtpCorrect(otp)
 
     
     
     if(!isOtpCorrect){
         await Otp.findOneAndUpdate(
-               email,
-               {
-                   $inc:{
-                       attemps:1
-                   }
-               },
-               {
-                   new:true
-               }
+          {  email},
+            {
+                $inc:{
+                    attemps:1
+                }
+            },
             )
         
         throw new apiError(401,"incorrect otp")

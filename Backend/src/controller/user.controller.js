@@ -42,7 +42,7 @@ const registerUser = asyncHandeler(async (req, res) => {
     throw new apiError(400, "avatar is required");
   }
 
-  const otp=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false}).toString()
+  const otp=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false,lowerCaseAlphabets:false}).toString()
 
   if(!otp){
     throw new apiError(500,"something went wrong while creating the otp")
@@ -132,6 +132,38 @@ const login= asyncHandeler(async(req,res)=>{
     .json(new apiResponse("user logged in sucessfully",200,loggedUser))
 })
 
+const resendOtp=asyncHandeler(async(req,res)=>{
+  const {email}=req.body
+  if(!email){
+    throw new apiError(400,"email not found")
+  }
+  const tempUser= await Temporary.findOne({email})
+
+  if(!tempUser){
+    throw new apiError(400,"temp user not found")
+  }
+    const otp=otpGenerator.generate(6,{upperCaseAlphabets:false,specialChars:false,lowerCaseAlphabets:false}).toString()
+const user= await Otp.findOne({ email });
+    user.otpHash=otp
+  await user.save({validateBeforeSave:false}) // we need to do save or create otherwise the pre middleware doesnt work 
+  if(!user){
+  await Otp.findOneAndUpdate(userotp._id,
+   { $inc:{
+      attemps:1
+    }}
+  )
+    throw new apiError(404,"user otp not found")
+  }
+const userEmail= await sendEmail(email,otp)
+if(!userEmail){
+  throw new apiError(400,"email not sent")
+}
+
+ return res
+ .status(200)
+ .json(new apiError("email sent sucessfully",200,email))
 
 
-export { registerUser,login };
+})
+
+export { registerUser,login,resendOtp };
