@@ -127,7 +127,7 @@ const registerUser = asyncHandeler(async (req, res) => {
 
   return res
     .status(200)
-    .json(new apiError("email sent sucessfully", 200, email));
+    .json(new apiResponse("email sent sucessfully",200,email));
 });
 
 const login = asyncHandeler(async (req, res) => {
@@ -170,7 +170,7 @@ const login = asyncHandeler(async (req, res) => {
     httpOnly: true,
     secure: true,
   };
-
+console.log(loggedUser)
   return res
     .status(200)
     .cookie("accessToken", accessToken, options)
@@ -179,9 +179,9 @@ const login = asyncHandeler(async (req, res) => {
 });
 
 const logout = asyncHandeler(async (req, res) => {
-  const user = await findByIdAndUpdate(req.user._id, {
+  const user = await User.findByIdAndUpdate(req.user._id, {
     $set: {
-      refreshToken: undefined,
+      refreshToken: 1,
     },
   });
 
@@ -299,7 +299,11 @@ const tokens = asyncHandeler(async (req, res) => {
     .status(200)
     .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
-    .json(new apiResponse("updated tokens sucessfully"), 200, user);
+    .json(new apiResponse("updated tokens sucessfully", 200,{
+      user,
+      accessToken,
+      refreshToken
+    }));
 });
 
 export {

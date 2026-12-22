@@ -1,14 +1,19 @@
 
-import { useSelector } from "react-redux";
-import { Link, NavLink } from "react-router-dom";
-
+import { useDispatch, useSelector } from "react-redux";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { ButtonDefault } from "../Button";
+import axiosImplemetation from "@/axiosImplement";
+import { login, logout } from "@/store/authSlice";
 // TODO:
 // use useSeletor to get the current state 
 // change the state of register according to auth of authSlice
 // invert the value of dashboard and login opposite of register  
 
 export default function Header() {
+
   const authStatus=useSelector((state)=> state.auth.auth)
+  const dispatch=useDispatch()
+  const navigate=useNavigate()
   const options = [
     { name: "Home", slug: "/", active: true },
     { name: "Blogs", slug: "/blogs", active: true },
@@ -24,9 +29,25 @@ export default function Header() {
     { name: "Marketing", slug: "/marketing", active: true },
     { name: "News", slug: "/news", active: true },
   ];
+
+const logoutAuth=async()=>{
+  try {
+    const response = await axiosImplemetation.post("/user/logout")
+  
+    dispatch(logout())
+    navigate("/login")
+    return response
+  } catch (error) {
+    console.log("logout :: error :: ",error.response?.data?.message || error?.message)
+      navigate("/")
+  }
+
+}
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 text-foreground">
       {/* Top Bar: Logo + Main Navigation */}
+      
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link
@@ -37,7 +58,7 @@ export default function Header() {
             {/* Replace with your <img src={logo} alt="logo" /> if using an image file */}
             <span className="text-sm font-extrabold">B</span>
           </div>
-          <span>BrandName</span>
+          <span>Devblog</span>
         </Link>
 
         {/* Main Nav Options (Filtered by active: true) */}
@@ -60,6 +81,9 @@ export default function Header() {
                 {item.name}
               </NavLink>
             ))}
+           {authStatus && (
+            <ButtonDefault type="button" onClick={logoutAuth}>logout</ButtonDefault>
+           )}
         </nav>
       </div>
 

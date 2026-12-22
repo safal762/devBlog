@@ -8,5 +8,7 @@ export class apiResponse{
         this.statusCode=statusCode 
         this.data=data
         this.success=true
+        console.log(data)
     }
 }
+

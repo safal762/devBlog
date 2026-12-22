@@ -1,14 +1,16 @@
 
+import { useSelector } from "react-redux";
 import { Link, NavLink } from "react-router-dom";
 
-const navItems = [
-  { name: "Home", path: "/" },
-  { name: "Create Post", path: "/create-post" },
-  { name: "Dashboard", path: "/dashboard" },
-  { name: "About Us", path: "/about" },
-];
 
 export default function Footer() {
+  const authStatus = useSelector((state)=> state.auth.auth)
+  const navItems = [
+    { name: "Home", path: "/",active:true },
+    { name: "Create Post", path: "/create-post",active:true },
+    { name: "Dashboard", path: "/dashboard",active:authStatus },
+    { name: "About Us", path: "/about",active:true },
+  ];
   return (
     <footer className="w-full border-t border-border bg-background text-foreground">
       <div className="container mx-auto px-4 py-8 md:px-6">
@@ -27,8 +29,9 @@ export default function Footer() {
 
           {/* Navigation Links (Uses NavLink for active route styling) */}
           <nav className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-            {navItems.map((item) => (
-              <NavLink
+            {navItems.map((item) => 
+            {  if(item.active){
+                return ( <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === "/"}
@@ -41,8 +44,12 @@ export default function Footer() {
                 }
               >
                 {item.name}
-              </NavLink>
-            ))}
+              </NavLink>)
+            }
+            
+
+              }
+            )}
           </nav>
         </div>
 

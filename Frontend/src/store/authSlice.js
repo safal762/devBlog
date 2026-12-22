@@ -13,7 +13,7 @@ const authSlice=createSlice({
                 state.userData= action.payload
                 state.auth=true
             },
-            logOut:(state,action)=>{
+            logout:(state,action)=>{
                 state.userData=null
                 state.auth=false
             }

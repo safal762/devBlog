@@ -5,8 +5,9 @@ import {ButtonDefault} from "../components/Button"
 import axios from 'axios'
 import { useDispatch } from 'react-redux'
 import { login } from '@/store/authSlice'
-import { Navigate, useNavigate } from 'react-router-dom'
+import {  useNavigate } from 'react-router-dom'
 function Register() {
+ 
   const navigate=useNavigate()
   const dispatch=useDispatch()
   const {register,handleSubmit,formState:{errors}}=useForm()
