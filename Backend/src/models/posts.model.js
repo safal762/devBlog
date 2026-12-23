@@ -25,7 +25,8 @@ const postSchema= new Schema({
         required:[true,"cover image is required"],
     },
     status:{
-        type:Boolean
+        type:Boolean,
+        deafult:true
     },
     views:{
         type:Number

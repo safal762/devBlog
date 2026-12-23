@@ -5,9 +5,14 @@ const categorySchema= new Schema({
         type:String,
         required:[true,"catogery name is required"]
     },
+    owner:{
+        type:Schema.Types.ObjectId,
+        ref:"User"
+    },
     slug:{
         type:String,
-        required:[true,"slug is required"]
+        required:[true,"slug is required"],
+        unique:true
     },
     description:{
         type:String,

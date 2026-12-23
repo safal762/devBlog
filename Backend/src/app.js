@@ -27,7 +27,12 @@ app.use(cookieParser());
 
 import { userRouter } from "./routes/user.routes.js";
 import { otpRouter } from "./routes/otp.routes.js";
+import { postRouter } from "./routes/post.routes.js";
+import { categoryRouter } from "./routes/catogery.routes.js";
 
 app.use("/api/v1/user",userRouter)
 app.use("/api/v1/otp",otpRouter)
+app.use("/api/v1/post",postRouter)
+app.use("/api/v1/catogery",categoryRouter)
+
 export { app };
