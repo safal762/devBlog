@@ -20,6 +20,7 @@ export default function Header() {
     { name: "Dashboard", slug: "/dashboard", active: authStatus },
     { name: "Login", slug: "/login", active: !authStatus },
     { name: "Register", slug: "/register", active: !authStatus },
+    {name:"createPost",slug:"/create-post",active:authStatus}
   ];
   
   const categories = [

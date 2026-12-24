@@ -1,0 +1,126 @@
+import { Controller, useForm } from "react-hook-form";
+import InputField from "../components/Input";
+import React from "react";
+import { SwitchDemo } from "../components/Toggle";
+import { Editor } from "@tinymce/tinymce-react";
+import { ButtonDefault } from "@/components/Button";
+
+function Createpost() {
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      content: "",
+      status: true,
+    },
+  });
+  const createPost = async function (data) {
+    console.log(data);
+  };
+  return (
+    <div className="mx-auto my-10 w-full max-w-5xl">
+      <form
+        onSubmit={handleSubmit(createPost)}
+        className="rounded-3xl border bg-background shadow-sm"
+      >
+        {/* Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <h2 className="text-base font-semibold tracking-tight">New Post</h2>
+          </div>
+          <ButtonDefault type="submit">Create Post</ButtonDefault>
+        </div>
+
+        {/* Body */}
+        <div className="grid grid-cols-1 divide-y lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          {/* Left: Editor */}
+          <div className="space-y-4 p-6 sm:p-8 lg:col-span-8">
+            <InputField
+              id="title"
+              label="title"
+              placeholder="Enter the title"
+              className="w-full text-lg font-medium"
+              {...register("title", {
+                required: "title is required",
+              })}
+            />
+
+            <Controller
+              name="content"
+              control={control}
+              rules={{ required: "content is required" }}
+              render={({ field }) => {
+                return (
+                  <div className="overflow-hidden rounded-xl border border-input bg-card">
+                    <Editor
+                      apiKey="mnal402a7x6zjp6ieryzd3jeaihvt52xmnumxhd1y2fakl3b"
+                      value={field.value}
+                      onEditorChange={field.onChange}
+                      init={{
+                        height: 400,
+                        menubar: true,
+                        plugins: ["lists", "link", "image", "table", "code"],
+                        toolbar:
+                          "undo redo | blocks | bold italic | alignleft aligncenter | bullist numlist | link",
+                      }}
+                    />
+                  </div>
+                );
+              }}
+            />
+          </div>
+
+          {/* Right: Meta & Status */}
+          <aside className="space-y-5 bg-muted/20 p-6 sm:p-7 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Post Settings
+            </p>
+
+            <InputField
+              id="name"
+              label="catogery"
+              placeholder="Enter the catogery"
+              className="w-full"
+              {...register("name", {
+                required: "catogery is required",
+              })}
+            />
+
+            <InputField
+              id="slug"
+              label="slug"
+              placeholder="Enter the slug"
+              className="w-full"
+              {...register("slug", {
+                required: "slug is required",
+              })}
+            />
+
+            <div className="flex items-center justify-between rounded-xl border bg-background px-4 py-3">
+              <Controller
+                name="status"
+                control={control}
+                render={({ field }) => {
+                  return (
+                    <SwitchDemo
+                      id="status"
+                      label="active"
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  );
+                }}
+              />
+            </div>
+          </aside>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default Createpost;

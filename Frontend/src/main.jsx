@@ -16,6 +16,7 @@ import Register from "./pages/Register.jsx";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
 import Otp from "./pages/Otp";
+import Createpost from "./pages/Createpost";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -26,6 +27,7 @@ const router = createBrowserRouter(
       <Route path="login" element={<Login />} />
       <Route path="register" element={<Register />} /> 
        <Route path = "otp" element={<Otp/>} />
+       <Route path="create-post" element={<Createpost/>}/>
     </Route>
   ),
 );
