@@ -4,6 +4,7 @@ import React from "react";
 import { SwitchDemo } from "../components/Toggle";
 import { Editor } from "@tinymce/tinymce-react";
 import { ButtonDefault } from "@/components/Button";
+import axiosImplemetation from "@/axiosImplement";
 
 function Createpost() {
   const {
@@ -18,7 +19,23 @@ function Createpost() {
     },
   });
   const createPost = async function (data) {
-    console.log(data);
+    try {
+const formdata = new FormData();
+
+formdata.append("title", data.title);
+formdata.append("content", data.content);
+formdata.append("coverImage", data.coverImage[0]);
+formdata.append("name", data.name);
+formdata.append("status", data.status);
+formdata.append("slug", data.slug);
+
+      const response = await  axiosImplemetation.post("/post/create-post",formdata)
+
+      return response.data.data
+    } catch (error) {
+      console.log("post :: error::",error.response?.data?.message || error.message)
+      throw error
+    }
   };
   return (
     <div className="mx-auto my-10 w-full max-w-5xl">
@@ -97,6 +114,15 @@ function Createpost() {
               className="w-full"
               {...register("slug", {
                 required: "slug is required",
+              })}
+            />
+
+            <InputField
+              id="coverimage"
+              label="coverImage"
+              type="file"
+              {...register("coverImage", {
+                required: "cover image is required",
               })}
             />
 

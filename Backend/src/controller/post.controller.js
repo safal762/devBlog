@@ -102,4 +102,32 @@ const deletePost = asyncHandeler(async (req, res) => {
     .json(new apiResponse("post deleted sucessfully", 200, {}));
 });
 
-export { createPost, editPost, deletePost };
+
+const getAllPost=asyncHandeler(async(req,res)=>{
+  const posts=await Post.find({
+    status:true
+  })
+  if(!posts){
+    throw new apiError(404,"posts not found")
+  }
+
+  return res
+  .status(200)
+  .json(new apiResponse("fetched posts sucessfully",200,posts))
+})
+
+const getFilterPost=asyncHandeler(async(req,res)=>{
+ const {catogery}=req.params
+
+  const posts= await Post.find({catogery})
+
+  if(!posts){
+    throw new apiError(404,"posts not found")
+  }
+
+  return res
+  .status(200)
+  .json(new apiResponse("fetched the fitler data",200,posts))
+})
+
+export { createPost, editPost, deletePost , getAllPost,getFilterPost};

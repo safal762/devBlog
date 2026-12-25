@@ -7,7 +7,7 @@ export default function Footer() {
   const authStatus = useSelector((state)=> state.auth.auth)
   const navItems = [
     { name: "Home", path: "/",active:true },
-    { name: "Create Post", path: "/create-post",active:true },
+    { name: "Create Post", path: "/create-post",active:authStatus },
     { name: "Dashboard", path: "/dashboard",active:authStatus },
     { name: "About Us", path: "/about",active:true },
   ];

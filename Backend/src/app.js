@@ -21,6 +21,8 @@ app.use(
 
 app.use(json({ limit: limit }));
 
+app.use(express.static("public")) // makes the file inside the public folder accessable with the url
+
 app.use(cookieParser());
 
 // routes
@@ -29,6 +31,7 @@ import { userRouter } from "./routes/user.routes.js";
 import { otpRouter } from "./routes/otp.routes.js";
 import { postRouter } from "./routes/post.routes.js";
 import { categoryRouter } from "./routes/catogery.routes.js";
+import { upload } from "./middlewares/multer.middleware.js";
 
 app.use("/api/v1/user",userRouter)
 app.use("/api/v1/otp",otpRouter)
