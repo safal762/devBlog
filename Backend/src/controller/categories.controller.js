@@ -54,4 +54,16 @@ const deleteCatogery=asyncHandeler(async(req,res)=>{
 })
 
 
-export {addCatogery,deleteCatogery}
+const getAllCatogery=asyncHandeler(async(req,res)=>{
+    const catogery= await Category.find().sort({createdAt:1})
+
+    if(!catogery){
+        throw new apiError(404,"no catogery found")
+    }
+
+    return res
+    .status(200)
+    .json(new apiResponse("fetched all the catogery sucessfully",200,catogery))
+})
+
+export {addCatogery,deleteCatogery,getAllCatogery}

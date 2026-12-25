@@ -17,6 +17,8 @@ import { Provider } from "react-redux";
 import { store } from "./store/store";
 import Otp from "./pages/Otp";
 import Createpost from "./pages/Createpost";
+import CatogeryBlogs from "./pages/CatogeryBlogs";
+import Readmore from "./pages/Readmore";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -28,6 +30,8 @@ const router = createBrowserRouter(
       <Route path="register" element={<Register />} /> 
        <Route path = "otp" element={<Otp/>} />
        <Route path="create-post" element={<Createpost/>}/>
+       <Route path="catogery/:id" element={<CatogeryBlogs/>}/>
+       <Route path="readmore/:id" element={<Readmore/>}/>
     </Route>
   ),
 );

@@ -4,6 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ButtonDefault } from "../Button";
 import axiosImplemetation from "@/axiosImplement";
 import { login, logout } from "@/store/authSlice";
+import { useEffect, useState } from "react";
 // TODO:
 // use useSeletor to get the current state 
 // change the state of register according to auth of authSlice
@@ -14,6 +15,7 @@ export default function Header() {
   const authStatus=useSelector((state)=> state.auth.auth)
   const dispatch=useDispatch()
   const navigate=useNavigate()
+  const [nav,setNav]=useState([])
   const options = [
     { name: "Home", slug: "/", active: true },
     { name: "Blogs", slug: "/blogs", active: true },
@@ -23,20 +25,26 @@ export default function Header() {
     {name:"createPost",slug:"/create-post",active:authStatus}
   ];
   
-  const categories = [
-    { name: "Tech", slug: "/tech", active: true },
-    { name: "Lifestyle", slug: "/lifestyle", active: true },
-    { name: "Travel", slug: "/travel", active: true },
-    { name: "Marketing", slug: "/marketing", active: true },
-    { name: "News", slug: "/news", active: true },
-  ];
+ 
+
+  useEffect(()=>{
+    ;(async()=>{
+      try {
+          const catResponse = await axiosImplemetation.get("/catogery/get-all-catogries")
+    setNav(catResponse.data.data)
+      } catch (error) {
+           console.log("logout :: error :: ",error.response?.data?.message || error?.message)
+      }
+    })()
+  },[])
 
 const logoutAuth=async()=>{
   try {
     const response = await axiosImplemetation.post("/user/logout")
-  
+
     dispatch(logout())
     navigate("/login")
+
     return response
   } catch (error) {
     console.log("logout :: error :: ",error.response?.data?.message || error?.message)
@@ -65,7 +73,7 @@ const logoutAuth=async()=>{
         {/* Main Nav Options (Filtered by active: true) */}
         <nav className="flex items-center gap-6 text-sm font-medium">
           {options
-            .filter((item) => item.active)
+          .filter((item)=>item.active)
             .map((item) => (
               <NavLink
                 key={item.slug}
@@ -91,12 +99,10 @@ const logoutAuth=async()=>{
       {/* Sub-bar: Categories */}
       <div className="border-t border-border bg-muted/40">
         <nav className="container mx-auto flex items-center gap-6 overflow-x-auto px-4 py-2 text-xs font-medium md:px-6">
-          {categories
-            .filter((item) => item.active)
-            .map((item) => (
+          {nav.map((item) => (
               <NavLink
                 key={item.slug}
-                to={item.slug}
+                to={`/catogery/${item._id}`}
                 className={({ isActive }) =>
                   `whitespace-nowrap capitalize transition-colors hover:text-foreground ${
                     isActive

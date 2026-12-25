@@ -20,13 +20,13 @@ const createPost = asyncHandeler(async (req, res) => {
 
   const catogeryName = await Category.findOne({ name });
 
-  if(!catogeryName){
-      throw new apiError(404,"no catogery found")
+  if (!catogeryName) {
+    throw new apiError(404, "no catogery found");
   }
 
   const post = await Post.create({
     author: req.user._id,
-    category:catogeryName._id,
+    category: catogeryName._id,
     title,
     slug,
     content,
@@ -102,32 +102,30 @@ const deletePost = asyncHandeler(async (req, res) => {
     .json(new apiResponse("post deleted sucessfully", 200, {}));
 });
 
-
-const getAllPost=asyncHandeler(async(req,res)=>{
-  const posts=await Post.find({
-    status:true
-  })
-  if(!posts){
-    throw new apiError(404,"posts not found")
+const getAllPost = asyncHandeler(async (req, res) => {
+  const posts = await Post.find({
+    status: true,
+  });
+  if (!posts) {
+    throw new apiError(404, "posts not found");
   }
 
   return res
-  .status(200)
-  .json(new apiResponse("fetched posts sucessfully",200,posts))
-})
+    .status(200)
+    .json(new apiResponse("fetched posts sucessfully", 200, posts));
+});
 
-const getFilterPost=asyncHandeler(async(req,res)=>{
- const {catogery}=req.params
+const getFilterPost = asyncHandeler(async (req, res) => {
+  const { catogery } = req.params;
 
-  const posts= await Post.find({catogery})
-
-  if(!posts){
-    throw new apiError(404,"posts not found")
+  const posts = await Post.find({ category: catogery });
+  if (posts.length === 0) {
+    throw new apiError(404, "posts not found");
   }
 
   return res
-  .status(200)
-  .json(new apiResponse("fetched the fitler data",200,posts))
-})
+    .status(200)
+    .json(new apiResponse("fetched the fitler data", 200, posts));
+});
 
-export { createPost, editPost, deletePost , getAllPost,getFilterPost};
+export { createPost, editPost, deletePost, getAllPost, getFilterPost };

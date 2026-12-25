@@ -1,7 +1,6 @@
 import { Link, NavLink } from "react-router";
 import { CardImage } from "../components/Cards";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import axiosImplemetation from "@/axiosImplement";
 import parse from "html-react-parser";
@@ -56,40 +55,7 @@ export default function Blogs() {
         </div>
       </header>
 
-      {/* Category Filter Bar */}
-      <nav aria-label="Blog categories" className="flex flex-wrap gap-2">
-        <NavLink
-          to="/blogs"
-          end
-          className={({ isActive }) =>
-            `inline-flex h-8 items-center justify-center rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-input bg-background hover:bg-accent hover:text-accent-foreground"
-            }`
-          }
-        >
-          All
-        </NavLink>
-        <NavLink
-          to="/blogs?category=news"
-          className="inline-flex h-8 items-center justify-center rounded-full border border-input bg-background px-3.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          News
-        </NavLink>
-        <NavLink
-          to="/blogs?category=tech"
-          className="inline-flex h-8 items-center justify-center rounded-full border border-input bg-background px-3.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          Tech
-        </NavLink>
-        <NavLink
-          to="/blogs?category=lifestyle"
-          className="inline-flex h-8 items-center justify-center rounded-full border border-input bg-background px-3.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          Lifestyle
-        </NavLink>
-      </nav>
+   
 
       {/* Posts Grid */}
       <section className="rounded-2xl border bg-muted/30 p-6 sm:p-8">
