@@ -19,6 +19,8 @@ import Otp from "./pages/Otp";
 import Createpost from "./pages/Createpost";
 import CatogeryBlogs from "./pages/CatogeryBlogs";
 import Readmore from "./pages/Readmore";
+import EditPost from "./pages/EditPost";
+import AboutUs from "./pages/Aboutus";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -32,6 +34,9 @@ const router = createBrowserRouter(
        <Route path="create-post" element={<Createpost/>}/>
        <Route path="catogery/:id" element={<CatogeryBlogs/>}/>
        <Route path="readmore/:id" element={<Readmore/>}/>
+       <Route path="edit/:id" element={<EditPost/> }/>
+       <Route path="about" element={<AboutUs/>}/>
+
     </Route>
   ),
 );

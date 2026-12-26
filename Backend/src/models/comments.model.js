@@ -10,7 +10,7 @@ const commentSchema= new Schema({
         type:Schema.Types.ObjectId,
         ref:"User"
     },
-    content:{
+    comment:{
         type:String,
         required:[true,"content is required"]
     }

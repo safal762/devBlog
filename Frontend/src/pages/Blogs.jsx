@@ -67,7 +67,7 @@ export default function Blogs() {
               badge="NEWS"
               title={posts.title}
               description={parse(truncate(posts.content, 20))} // parse convert html elements to the normal text and truncate creates limitation in content
-              to={posts.slug}
+              to={`/readmore/${posts._id}`}
               key={posts._id}
             >
               Read Article

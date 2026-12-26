@@ -65,7 +65,7 @@ const logoutAuth=async()=>{
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             {/* Replace with your <img src={logo} alt="logo" /> if using an image file */}
-            <span className="text-sm font-extrabold">B</span>
+            <span className="text-sm font-extrabold">D</span>
           </div>
           <span>Devblog</span>
         </Link>

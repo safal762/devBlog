@@ -29,7 +29,8 @@ const postSchema= new Schema({
         deafult:true
     },
     views:{
-        type:Number
+        type:Number,
+        deafult:0
     },
     publishedAt:{
         type:Date

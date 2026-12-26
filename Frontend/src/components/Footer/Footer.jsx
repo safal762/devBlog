@@ -22,9 +22,9 @@ export default function Footer() {
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
               {/* Replace with your SVG or Lucide icon */}
-              <span className="text-sm font-extrabold">B</span>
+              <span className="text-sm font-extrabold">D</span>
             </div>
-            <span>BrandName</span>
+            <span>Devblog</span>
           </Link>
 
           {/* Navigation Links (Uses NavLink for active route styling) */}
@@ -55,21 +55,8 @@ export default function Footer() {
 
         {/* Bottom Copyright & Legal */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} BrandName. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link
-              to="/privacy"
-              className="hover:text-foreground transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              to="/terms"
-              className="hover:text-foreground transition-colors"
-            >
-              Terms of Service
-            </Link>
-          </div>
+          <p>© {new Date().getFullYear()} Devblog. All rights reserved.</p>
+        
         </div>
       </div>
     </footer>

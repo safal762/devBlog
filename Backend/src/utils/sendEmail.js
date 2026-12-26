@@ -1,22 +1,20 @@
 import nodemailer from "nodemailer"
-
-const sendEmail=async(email,otp)=>{
-    const testAccount = await nodemailer.createTestAccount()
-
-    const transporter= nodemailer.createTransport({
-        host:"smtp.ethereal.email",
-        port:587,
-        secure:false,
+ const transporter= nodemailer.createTransport({
+      service:"gmail",
 
         auth:{
-            user:testAccount.user,
-            pass:testAccount.pass
+            user:process.env.EMAIL_USER,
+            pass:process.env.EMAIL_PASS
         }
 
         
     })
+const sendEmail=async(email,otp)=>{
+
+
+   
     const info = await transporter.sendMail({
-          from: '"DevBlog" <devblog@example.com>',
+          from: `"DevBlog"${process.env.EMAIL_USER}`,
         to: email,
 
         subject: "Verify your DevBlog account",

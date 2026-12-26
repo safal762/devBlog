@@ -84,9 +84,17 @@ const deletePost = asyncHandeler(async (req, res) => {
   if (!mongoose.Types.ObjectId.isValid(postId)) {
     throw new apiError(401, "id is not verified");
   }
+  console.log(postId);
 
-  const post = await Post.findById(postId);
+  const post = await Post.findOne({
+    _id: new mongoose.Types.ObjectId(postId),
+  });
 
+  console.log(post);
+
+  console.log("Received ID:", postId);
+  console.log("Post collection:", await Post.countDocuments());
+  console.log("Found post:", await Post.findById(postId));
   if (!post) {
     throw new apiError(400, "post not found");
   }
@@ -128,4 +136,84 @@ const getFilterPost = asyncHandeler(async (req, res) => {
     .json(new apiResponse("fetched the fitler data", 200, posts));
 });
 
-export { createPost, editPost, deletePost, getAllPost, getFilterPost };
+const readmore = asyncHandeler(async (req, res) => {
+  const { postId } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(postId)) {
+    throw new apiError(401, "id is invalid");
+  }
+
+  const post = await Post.findByIdAndUpdate(
+    postId,
+    {
+      $inc: {
+        views: 1,
+      },
+    },
+    {
+      new: true,
+    },
+  );
+
+  if (!post) {
+    throw new apiError(404, "no post found");
+  }
+
+  return res
+    .status(200)
+    .json(new apiResponse("post fetched sucessfully", 200, post));
+});
+
+const getLatestPosts = asyncHandeler(async (req, res) => {
+  const post = await Post.find()
+    .sort({
+      createdAt: -1,
+    })
+    .limit(4);
+
+  if (!post) {
+    throw new apiError(404, "no post found");
+  }
+
+  return res
+    .status(200)
+    .json(new apiResponse("fetch the latest post sucessfully", 200, post));
+});
+
+const getUserPost = asyncHandeler(async (req, res) => {
+  const posts = await Post.find({ author: req.user._id });
+  if (!posts) {
+    throw new apiError("post not found");
+  }
+  return res
+    .status(200)
+    .json(new apiResponse("fetched all user post sucessfully", 200, posts));
+});
+
+const getCurrentPost=asyncHandeler(async(req,res)=>{
+  const {postId}=req.params
+  if(!postId){
+    throw new apiError(404,"no postid found")
+  }
+     const post = await Post.findById({_id:postId})
+
+     if(!post){
+      throw new apiError(404,"no post found")
+     }
+
+     return res
+     .status(200)
+     .json(new apiResponse("fetched post sucessfully",200,post))
+})
+
+export {
+  createPost,
+  editPost,
+  deletePost,
+  getAllPost,
+  getFilterPost,
+  readmore,
+  getLatestPosts,
+  getUserPost,
+  getCurrentPost
+};
