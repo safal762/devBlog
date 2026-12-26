@@ -6,6 +6,7 @@ import axios from 'axios'
 import { useDispatch } from 'react-redux'
 import { login } from '@/store/authSlice'
 import {  useNavigate } from 'react-router-dom'
+import axiosImplemetation from '@/axiosImplement'
 function Register() {
  
   const navigate=useNavigate()
@@ -22,7 +23,7 @@ function Register() {
     fromdata.append("password",data.password)
 
 
-    const response= await  axios.post("/api/v1/user/register",fromdata)
+    const response= await  axiosImplemetation.post("user/register",fromdata)
     console.log("data posted sucessfully")
     console.log(response.data)
 

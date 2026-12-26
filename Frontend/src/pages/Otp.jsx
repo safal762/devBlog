@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
+import axiosImplemetation from "@/axiosImplement";
 
 export default function Otp() {
   const [loading, setLoading] = useState(false);
@@ -26,7 +27,7 @@ export default function Otp() {
         setLoading(true);
         setServerError("");
 
-        const response = await axios.post("/api/v1/otp/verify-otp", {
+        const response = await axiosImplemetation.post("otp/verify-otp", {
           email,
           otp: data.otp,
         });
