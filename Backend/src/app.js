@@ -7,7 +7,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: process.env.CORS_URL,
+   origin: [
+      "http://localhost:5173",
+      process.env.CORS_URL
+    ],
     credentials: true, // allows the now browser can send elegible cookies with cors
   }),
 );
