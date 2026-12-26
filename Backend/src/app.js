@@ -31,11 +31,13 @@ import { userRouter } from "./routes/user.routes.js";
 import { otpRouter } from "./routes/otp.routes.js";
 import { postRouter } from "./routes/post.routes.js";
 import { categoryRouter } from "./routes/catogery.routes.js";
-import { upload } from "./middlewares/multer.middleware.js";
+import { likeRouter } from "./routes/likes.routes.js";
+import { commentRouter } from "./routes/comments.routes.js";
 
 app.use("/api/v1/user",userRouter)
 app.use("/api/v1/otp",otpRouter)
 app.use("/api/v1/post",postRouter)
 app.use("/api/v1/catogery",categoryRouter)
-
+app.use("/api/v1/like",likeRouter)
+app.use("/api/v1/comments",commentRouter)
 export { app };
