@@ -6,7 +6,6 @@ const userSchema= new Schema({
         type:String,
         required: [true, "Username is required"],
         lowercase:true,
-        unique:true,
         trim:true,
         match:[/^[a-z0-9_]{3,20}$/, "Username must be 3-20 characters and contain only letters, numbers, or underscores"],
         index:true
@@ -15,7 +14,6 @@ const userSchema= new Schema({
         type:String,
         required:true,
         lowercase:true,
-        unique:true,
         trim:true,
         match:[/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/, "Please provide a valid email address"]
 
