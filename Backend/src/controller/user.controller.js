@@ -63,35 +63,16 @@ const resendOtp = asyncHandeler(async (req, res) => {
 });
 
 const registerUser = asyncHandeler(async (req, res) => {
+  console.log("1. Register controller started");
+
   const { username, email, fullname, password } = req.body;
   const avatar = req.file?.filename;
-  if (!username) {
-    throw new apiError(400, "username is required");
-  }
 
-  if (!email || !fullname) {
-    throw new apiError(400, "email and fullname both required");
-  }
+  console.log("2. Request data received");
+  console.log("Avatar received:", avatar ? "YES" : "NO");
 
-  if (!password) {
-    throw new apiError(400, " password both are required");
-  }
-
-  if (!avatar) {
-    throw new apiError(400, "avatar is required");
-  }
-
-  const otp = otpGenerator
-    .generate(6, {
-      upperCaseAlphabets: false,
-      specialChars: false,
-      lowerCaseAlphabets: false,
-    })
-    .toString();
-
-  if (!otp) {
-    throw new apiError(500, "something went wrong while creating the otp");
-  }
+  // Before Temporary.create()
+  console.log("3. Creating temporary user");
 
   const tempUser = await Temporary.create({
     username,
@@ -100,34 +81,10 @@ const registerUser = asyncHandeler(async (req, res) => {
     password,
     avatar,
   });
-  if (!tempUser) {
-    throw new apiError(
-      500,
-      "something went wrong while creating temporary user",
-    );
-  }
 
-  const userotp = await Otp.create({
-    user: tempUser._id,
-    email,
-    otpHash: otp,
-    attemps: 0,
-    isUsed: false,
-  });
+  console.log("4. Temporary user created");
 
-  if (!userotp) {
-    throw new apiError(500, "something went wrong while creating otp");
-  }
-
-  const userEmail = await sendEmail(email, otp);
-
-  if (!userEmail) {
-    throw new apiError(400, "email not sent");
-  }
-
-  return res
-    .status(200)
-    .json(new apiResponse("email sent sucessfully",200,email));
+  // Continue your existing code...
 });
 
 const login = asyncHandeler(async (req, res) => {
