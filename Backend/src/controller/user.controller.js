@@ -74,6 +74,17 @@ const registerUser = asyncHandeler(async (req, res) => {
   // Before Temporary.create()
   console.log("3. Creating temporary user");
 
+  const existingUser = await User.findOne({
+    $or: [
+        { username },
+        { email }
+    ]
+});
+
+if (existingUser) {
+    throw new apiError(409, "Username or email already exists");
+}
+
   const tempUser = await Temporary.create({
     username,
     email,
@@ -81,6 +92,17 @@ const registerUser = asyncHandeler(async (req, res) => {
     password,
     avatar,
   });
+
+  const existingTempUser = await Temporary.findOne({
+    $or: [
+        { username },
+        { email }
+    ]
+});
+
+if (existingTempUser) {
+    throw new apiError(409, "Username or email already registered for OTP verification");
+}
 
   console.log("4. Temporary user created");
 
