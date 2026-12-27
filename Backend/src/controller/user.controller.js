@@ -132,8 +132,6 @@ const registerUser = asyncHandeler(async (req, res) => {
 
 const login = asyncHandeler(async (req, res) => {
   const { username, password } = req.body;
-  console.log(username);
-  console.log(req.body);
 
   if (!username || !password) {
     throw new apiError(400, "username and password are required");
@@ -141,29 +139,36 @@ const login = asyncHandeler(async (req, res) => {
 
   const user = await User.findOne({ username });
 
-if (!user) {
-  throw new apiError(404, "user not found");
-}
+  if (!user) {
+    throw new apiError(404, "user not found");
+  }
 
-const isPasswordCorrect = await user.isPasswordCorrect(password);
+  const isPasswordCorrect = await user.isPasswordCorrect(password);
 
-if (!isPasswordCorrect) {
-  throw new apiError(401, "password is incorrect");
-}
+  if (!isPasswordCorrect) {
+    throw new apiError(401, "password is incorrect");
+  }
 
-const { accessToken, refreshToken } =
-  await generateRefreshAndAccessTokens(user._id);
+  const { accessToken, refreshToken } =
+    await generateRefreshAndAccessTokens(user._id);
+
+  const loggedUser = await User.findById(user._id).select(
+    "-password -refreshToken"
+  );
+
   const options = {
     httpOnly: true,
     secure: true,
-      sameSite: "none",
+    sameSite: "none",
   };
-console.log(loggedUser)
+
   return res
     .status(200)
     .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
-    .json(new apiResponse("user logged in sucessfully", 200, loggedUser));
+    .json(
+      new apiResponse("user logged in successfully", 200, loggedUser)
+    );
 });
 
 const logout = asyncHandeler(async (req, res) => {
