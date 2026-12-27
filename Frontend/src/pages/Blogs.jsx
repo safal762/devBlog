@@ -62,7 +62,7 @@ export default function Blogs() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {post.map((posts) => (
             <CardImage
-              image={`http://localhost:5000/${posts.coverImage}`}
+              image={`https://devblog-snai.onrender.com/${posts.coverImage}`}
               alt={posts.title}
               badge="NEWS"
               title={posts.title}

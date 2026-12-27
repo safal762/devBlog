@@ -54,7 +54,7 @@ function Readmore() {
   <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
   <div className="overflow-hidden rounded-3xl border border-border/60 shadow-sm">
     <img
-      src={`http://localhost:5000/${readmore.coverImage}`}
+      src={`https://devblog-snai.onrender.com/${readmore.coverImage}`}
       alt={readmore.title}
       className="aspect-[16/9] w-full object-cover"
     />

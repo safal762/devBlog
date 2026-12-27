@@ -37,7 +37,7 @@ function Dashboard() {
     {user && (
       <div className="flex items-center gap-4">
         <img
-          src={`http://localhost:5000/${user.avatar}`}
+          src={`https://devblog-snai.onrender.com/${user.avatar}`}
           alt={user.fullname}
           className="h-14 w-14 rounded-full border border-slate-200 object-cover shadow-sm"
         />

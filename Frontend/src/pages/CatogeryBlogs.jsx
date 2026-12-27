@@ -36,7 +36,7 @@ function CatogeryBlogs() {
       return (
         <CardImage
           key={item.name}
-          image={`http://localhost:5000/${item.coverImage}`}
+          image={`https://devblog-snai.onrender.com/${item.coverImage}`}
           alt={item.title}
           badge="NEWS"
           title={item.title}

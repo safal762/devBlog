@@ -52,7 +52,7 @@ export default function Home() {
     <div className="mt-6 lg:col-span-5 lg:mt-0">
       {post[0] && (
         <img
-          src={`http://localhost:5000/${post[0].coverImage}`}
+          src={`https://devblog-snai.onrender.com/${post[0].coverImage}`}
           alt={post[0].title}
           className="h-64 w-full rounded-xl object-cover shadow-sm sm:h-80"
         />
@@ -66,7 +66,7 @@ export default function Home() {
       return (
         <CardImage
           key={item.title}
-          image={`http://localhost:5000/${item.coverImage}`}
+          image={`https://devblog-snai.onrender.com/${item.coverImage}`}
           alt={item.title}
           title={item.title}
           description={parse(truncate(item.content, 20))}
