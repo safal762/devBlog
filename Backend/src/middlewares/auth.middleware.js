@@ -5,11 +5,12 @@ import jwt from "jsonwebtoken";
 
 
 const verifyJwt=asyncHandeler(async(req,_,next)=>{
-    const token=req.cookies?.accessToken || req.headers.authorization?.replace("Bearer", "")
-
-    if(!token){
-        throw new apiError(401,"no refreshToken found")
-    }
+const token =
+    req.cookies?.accessToken ||
+    req.headers.authorization?.replace("Bearer ", "");
+    if (!token) {
+    throw new apiError(401, "no accessToken found");
+}
 
     const data=jwt.verify(token,process.env.ACCESS_TOKEN_SECRET)
 

@@ -141,34 +141,22 @@ const login = asyncHandeler(async (req, res) => {
 
   const user = await User.findOne({ username });
 
-  const { accessToken, refreshToken } = await generateRefreshAndAccessTokens(
-    user._id,
-  );
+if (!user) {
+  throw new apiError(404, "user not found");
+}
 
-  const isPasswordCorrect = await user.isPasswordCorrect(password);
+const isPasswordCorrect = await user.isPasswordCorrect(password);
 
-  if (!isPasswordCorrect) {
-    throw new apiError(401, "password is incorrect ");
-  }
+if (!isPasswordCorrect) {
+  throw new apiError(401, "password is incorrect");
+}
 
-  if (!refreshToken || !accessToken) {
-    throw new apiError(500, "something went wrong while creating the tokens");
-  }
-  const loggedUser = await User.findByIdAndUpdate(
-    user._id,
-    {
-      $set: {
-        refreshToken: refreshToken,
-      },
-    },
-    {
-      new: true,
-    },
-  ).select("-password -refreshToken");
-
+const { accessToken, refreshToken } =
+  await generateRefreshAndAccessTokens(user._id);
   const options = {
     httpOnly: true,
     secure: true,
+      sameSite: "none",
   };
 console.log(loggedUser)
   return res
@@ -180,7 +168,7 @@ console.log(loggedUser)
 
 const logout = asyncHandeler(async (req, res) => {
   const user = await User.findByIdAndUpdate(req.user._id, {
-    $set: {
+    $unset: {
       refreshToken: 1,
     },
   });
@@ -192,6 +180,7 @@ const logout = asyncHandeler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true,
+      sameSite: "none",
   };
 
   return res
@@ -294,6 +283,7 @@ const tokens = asyncHandeler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true,
+      sameSite: "none",
   };
   return res
     .status(200)

@@ -62,6 +62,7 @@ const checkOtp = asyncHandeler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true,
+      sameSite: "none",
   };
   const user = await User.findById(selecteduser._id).select(
     "-password -refreshtoken",
