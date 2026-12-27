@@ -62,6 +62,7 @@ const resendOtp = asyncHandeler(async (req, res) => {
     .json(new apiError("email sent sucessfully", 200, email));
 });
 
+
 const registerUser = asyncHandeler(async (req, res) => {
   console.log("1. Register controller started");
 
@@ -71,20 +72,34 @@ const registerUser = asyncHandeler(async (req, res) => {
   console.log("2. Request data received");
   console.log("Avatar received:", avatar ? "YES" : "NO");
 
-  // Before Temporary.create()
+  if (!username || !email || !fullname || !password) {
+    throw new apiError(400, "All fields are required");
+  }
+
+  // Check whether user already exists
+  const existingUser = await User.findOne({
+    $or: [{ username }, { email }],
+  });
+
+  if (existingUser) {
+    throw new apiError(409, "Username or email already exists");
+  }
+
+  // Check temporary user BEFORE creating a new one
+  const existingTempUser = await Temporary.findOne({
+    $or: [{ username }, { email }],
+  });
+
+  if (existingTempUser) {
+    throw new apiError(
+      409,
+      "Username or email already registered for OTP verification"
+    );
+  }
+
   console.log("3. Creating temporary user");
 
-  const existingUser = await User.findOne({
-    $or: [
-        { username },
-        { email }
-    ]
-});
-
-if (existingUser) {
-    throw new apiError(409, "Username or email already exists");
-}
-
+  // Create temporary user
   const tempUser = await Temporary.create({
     username,
     email,
@@ -93,21 +108,48 @@ if (existingUser) {
     avatar,
   });
 
-  const existingTempUser = await Temporary.findOne({
-    $or: [
-        { username },
-        { email }
-    ]
-});
-
-if (existingTempUser) {
-    throw new apiError(409, "Username or email already registered for OTP verification");
-}
-
   console.log("4. Temporary user created");
 
-  // Continue your existing code...
+  // Generate OTP
+  const otp = otpGenerator.generate(6, {
+    upperCaseAlphabets: false,
+    specialChars: false,
+    lowerCaseAlphabets: false,
+  });
+
+  console.log("5. OTP generated");
+
+  // Create OTP document
+  const otpData = await Otp.create({
+    user: tempUser._id,
+    email,
+    otpHash: otp,
+  });
+
+  console.log("6. OTP document created");
+
+  if (!otpData) {
+    throw new apiError(500, "Failed to create OTP");
+  }
+
+  // Send OTP email
+  const userEmail = await sendEmail(email, otp);
+
+  console.log("7. OTP email sent");
+
+  if (!userEmail) {
+    throw new apiError(500, "Failed to send OTP email");
+  }
+
+  return res.status(200).json(
+    new apiResponse(
+      "OTP sent successfully. Please verify your email.",
+      200,
+      { email }
+    )
+  );
 });
+
 
 const login = asyncHandeler(async (req, res) => {
   const { username, password } = req.body;
