@@ -7,6 +7,7 @@ import { Controller } from 'react-hook-form'
 import { Editor } from '@tinymce/tinymce-react'
 import { SwitchDemo } from '@/components/Toggle'
 import axiosImplemetation from '@/axiosImplement'
+import { toast } from 'sonner'
 function EditPost() {
     const {id}=useParams()
     const {register,handleSubmit,formState:{errors},control,reset}=useForm({ // here reset is used to fill the values that already exists in database
@@ -34,9 +35,11 @@ function EditPost() {
             formdata.append("content",data.content)
             formdata.append("coverImage",data.coverImage[0])
            const response = await axiosImplemetation.patch(`/post/edit-post/${id}`,formdata)
+           toast.success("post editied sucessfully")
             return response
         } catch (error) {
              console.log("editpost1 :: error::",error.response?.data?.message || error.message)
+             toast.warning("faild to edit post")
       throw error
         }
     }

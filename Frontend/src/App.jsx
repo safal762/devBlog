@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 import axiosImplemetation from './axiosImplement'
 import { useDispatch,useSelector } from 'react-redux'
 import { login, logout } from './store/authSlice'
-
+import { Toaster } from "@/components/ui/sonner";
 
 function App() {
   const dispatch=useDispatch()
@@ -29,6 +29,7 @@ function App() {
 
   return (
     <div>
+     <Toaster position="top-right" richColors />
     <Header/>
      <Outlet/>
       <Footer/>

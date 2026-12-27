@@ -5,6 +5,7 @@ import { SwitchDemo } from "../components/Toggle";
 import { Editor } from "@tinymce/tinymce-react";
 import { ButtonDefault } from "@/components/Button";
 import axiosImplemetation from "@/axiosImplement";
+import { toast } from "sonner";
 
 function Createpost() {
   const {
@@ -30,10 +31,11 @@ formdata.append("status", data.status);
 formdata.append("slug", data.slug);
 
       const response = await  axiosImplemetation.post("/post/create-post",formdata)
-
+      toast.success("post created sucessfully")
       return response.data.data
     } catch (error) {
       console.log("post :: error::",error.response?.data?.message || error.message)
+      toast.warning("failed to create post")
       throw error
     }
   };

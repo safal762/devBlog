@@ -8,8 +8,7 @@ const app = express();
 app.use(
   cors({
    origin: [
-      "http://localhost:5173",
-      process.env.CORS_URL
+      "http://localhost:5173"
     ],
     credentials: true, // allows the now browser can send elegible cookies with cors
   }),
@@ -43,4 +42,5 @@ app.use("/api/v1/post",postRouter)
 app.use("/api/v1/catogery",categoryRouter)
 app.use("/api/v1/like",likeRouter)
 app.use("/api/v1/comments",commentRouter)
+
 export { app };

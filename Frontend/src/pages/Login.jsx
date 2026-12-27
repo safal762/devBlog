@@ -6,6 +6,7 @@ import axiosImplemetation from '@/axiosImplement'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { login as authLogin, logout as authLogout} from '../store/authSlice'
+import { toast } from 'sonner'
 function Login() {
   const {register,handleSubmit,formState:{errors}}=useForm()
   const navigate=useNavigate()
@@ -15,10 +16,11 @@ function Login() {
      const response = await axiosImplemetation.post("/user/login",data)
      dispatch(authLogin(response.data.data.user))
      navigate("/") 
-
+    toast.success("logged in sucessfully")
    } catch (error) {
     console.log("login :: error",error.response?.data.message || error.message)
       navigate("/login")
+      toast.error("logged in failed")
       dispatch(authLogout())
    }
 

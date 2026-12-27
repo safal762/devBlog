@@ -4,6 +4,7 @@ import axiosImplemetation from "@/axiosImplement";
 import parse from "html-react-parser"
 import InputField from "@/components/Input";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 function Readmore() {
   const { id } = useParams();
@@ -37,7 +38,7 @@ function Readmore() {
   const postComment=async(data)=>{
   try {
     const response = await axiosImplemetation.post(`/comments/create-comment/${id}`,data)
-    
+    toast.success("commented sucessfully")
     setComments((prev)=>{
    return  [...prev,response.data.data]
 
@@ -45,6 +46,7 @@ function Readmore() {
     
   } catch (error) {
     console.log("comments::error::",error.response?.data?.message || error.mesage)
+    console.log("failed to comment")
   }
   }
   return (

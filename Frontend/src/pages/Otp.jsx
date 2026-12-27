@@ -7,6 +7,7 @@ import axios from "axios";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import axiosImplemetation from "@/axiosImplement";
+import { toast } from "sonner";
 
 export default function Otp() {
   const [loading, setLoading] = useState(false);
@@ -36,12 +37,13 @@ export default function Otp() {
         }
         setAttemp(0);
         navigate("/");
+        toast.success("otp verified sucessfully")
         return response.data.data;
       }
       setServerError("too much attemp try again later");
     } catch (error) {
       console.log("Otp :: error", error.response?.data || error.message);
-
+        toast.error("otp verification failed")
       const responseMessage = error.response?.data?.message;
 
       setServerError(

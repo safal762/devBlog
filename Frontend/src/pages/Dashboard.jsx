@@ -1,6 +1,7 @@
 import axiosImplemetation from '@/axiosImplement'
 import React, { useEffect, useState } from 'react'
  import { Link } from "react-router-dom"
+import { toast } from 'sonner'
 function Dashboard() {
   const[post,setPost]=useState([])
   const[user,setUser]=useState()
@@ -21,8 +22,10 @@ function Dashboard() {
   const deletePost=async(id)=>{
     try {
       const response= await axiosImplemetation.delete(`/post/delete-post/${id}`)
+      toast.success("post deleted sucessfully")
     } catch (error) {
       console.log("deletePost::error::",error.response?.data?.message || error.message)
+      toast.warning("failed to delete post")
     }
   }
   return (

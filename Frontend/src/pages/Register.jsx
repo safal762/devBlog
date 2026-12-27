@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux'
 import { login } from '@/store/authSlice'
 import {  useNavigate } from 'react-router-dom'
 import axiosImplemetation from '@/axiosImplement'
+import { toast } from 'sonner'
 function Register() {
  
   const navigate=useNavigate()
@@ -36,9 +37,12 @@ function Register() {
         }
       })
 
+      toast.success("Registred sucessfully")
+
     return response.data 
    } catch (error) {
     console.log("registerUser :: axios :: error ::",error.response?.data || error.message)
+    toast.error("registration failed")
     throw error
    }
   }
